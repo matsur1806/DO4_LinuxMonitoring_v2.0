@@ -1,20 +1,11 @@
 #!/bin/bash
 
-set -e
-
 source config.sh
-source validations.sh
-source generators.sh
-source filesystem.sh
-source logging.sh
+source functions.sh
 
-main() {
-    start_timer
-    init_parameters "$@"
-    validate_parameters
-    create_chaos
-    end_timer
-    show_duration
-}
+validate_input $1 $2 $3
+init_variables $1 $2 $3
 
-main "$@"
+create_folders_and_files
+
+finalize
