@@ -2,8 +2,11 @@
 
 source nginx.sh
 
+LOG_DIR="access_logs"
+mkdir -p "$LOG_DIR" && chmod 755 "$LOG_DIR"
+
 for day in {1..5}; do
-    log_file="nginx_access_$(date +%Y%m%d -d "-$((5-day)) days").log"
+    log_file="$LOG_DIR/nginx_access_$(date +%Y%m%d -d "-$((5-day)) days").log"
     echo "Генерация лог-файла: $log_file"
     
     entries=$((RANDOM % 901 + 100))
@@ -24,4 +27,4 @@ for day in {1..5}; do
     sort -t '[' -k 2 -o "$log_file" "$log_file"
 done
 
-echo "Генерация логов завершена. Создано 5 файлов."
+echo "Генерация логов завершена. Создано 5 файлов в папке $LOG_DIR."
