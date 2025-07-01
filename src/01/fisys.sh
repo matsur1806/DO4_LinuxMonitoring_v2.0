@@ -17,7 +17,7 @@ create_folder_structure() {
         folder_name=$(generate_folder_name)
         full_folder_path="${abs_path}/${folder_name}"
         
-        mkdir -p "$full_folder_path"
+        sudo mkdir -p "$full_folder_path"
         log_message "$full_folder_path $(date +"%Y-%m-%d %H:%M:%S")"
         
         create_files_in_folder "$full_folder_path"
@@ -33,7 +33,7 @@ create_files_in_folder() {
         file_name=$(generate_file_name)
         full_file_path="${folder_path}/${file_name}"
         
-        dd if=/dev/zero of="$full_file_path" bs=1024 count="$file_size_kb" status=none
+        sudo dd if=/dev/zero of="$full_file_path" bs=1024 count="$file_size_kb" status=none
         log_message "$full_file_path $(date +"%Y-%m-%d %H:%M:%S") ${file_size_kb}Kb"
     done
 }
