@@ -43,6 +43,7 @@
 
 
 ***Устанавливаем утилиту stress***
+
 ![part10](../screenshots/7.8.stress.png)
 
 
